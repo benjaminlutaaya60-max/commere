@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Masaka Online Bookstore | Books Delivered Across Uganda</title>
+  <meta name="description" content="A modern responsive online bookstore webpage for Masaka with search, categories, wishlist, cart, delivery calculator, coupons, checkout, reviews, and professional trust sections." />
+  <meta property="og:title" content="Masaka Online Bookstore" />
+  <meta property="og:description" content="Shop bestselling, African literature, business, school, children, religion, and technology books with local UGX pricing." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          boxShadow: {
+            glow: '0 0 42px rgba(45, 212, 191, .32)',
+            warmGlow: '0 0 42px rgba(249, 115, 22, .28)',
+            soft: '0 22px 60px rgba(2, 8, 23, .16)'
+          },
+          animation: {
+            float: 'float 7s ease-in-out infinite',
+            pulseSoft: 'pulseSoft 2.8s ease-in-out infinite'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
+            pulseSoft: { '0%,100%': { opacity: '.62' }, '50%': { opacity: '1' } }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; }
+    body { background: radial-gradient(circle at 10% 10%, rgba(45,212,191,.18), transparent 26rem), radial-gradient(circle at 90% 5%, rgba(249,115,22,.13), transparent 25rem), linear-gradient(135deg, #f8fafc 0%, #eef7fb 45%, #f8fafc 100%); color: #0f172a; }
+    html.dark body { background: radial-gradient(circle at 10% 10%, rgba(45,212,191,.24), transparent 28rem), radial-gradient(circle at 90% 5%, rgba(249,115,22,.18), transparent 26rem), linear-gradient(135deg, #07111f 0%, #0b1c2e 45%, #10293b 100%); color: #e5eef8; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: rgba(148,163,184,.16); }
+    ::-webkit-scrollbar-thumb { background: rgba(20,184,166,.55); border-radius: 999px; }
+    .glass { background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(255,255,255,.45)); border: 1px solid rgba(15,23,42,.08); box-shadow: 0 24px 60px rgba(15,23,42,.10); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    html.dark .glass { background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.07)); border: 1px solid rgba(255,255,255,.20); box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+    .panel { background: rgba(255,255,255,.84); border: 1px solid rgba(15,23,42,.08); }
+    html.dark .panel { background: rgba(2,6,23,.72); border: 1px solid rgba(255,255,255,.10); }
+    .card-glow { position: relative; overflow: hidden; }
+    .card-glow::before { content: ''; position: absolute; inset: -2px; background: linear-gradient(135deg, transparent, rgba(45,212,191,.68), rgba(249,115,22,.42), transparent); opacity: 0; transition: opacity .25s ease; z-index: 0; }
+    .card-glow:hover::before { opacity: 1; }
+    .card-glow > * { position: relative; z-index: 1; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+    :root { --glass-radius: 2rem; }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(120deg, transparent 0 18%, rgba(45,212,191,.10) 18% 19%, transparent 19% 38%, rgba(249,115,22,.08) 38% 39%, transparent 39% 100%),
+        radial-gradient(circle at 25% 30%, rgba(45,212,191,.16), transparent 18rem),
+        radial-gradient(circle at 75% 70%, rgba(249,115,22,.14), transparent 20rem);
+      transform: translateZ(0);
+      animation: pageDepthShift 18s linear infinite alternate;
+    }
+    .depth-field { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; perspective: 1200px; }
+    .depth-shape { position: absolute; border: 1px solid rgba(255,255,255,.24); background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(45,212,191,.08)); box-shadow: 0 30px 80px rgba(2,8,23,.18); backdrop-filter: blur(14px); transform-style: preserve-3d; animation: drift3d 16s ease-in-out infinite; }
+    .depth-shape.one { left: 4%; top: 18%; width: 110px; height: 110px; border-radius: 28px; animation-delay: -1s; }
+    .depth-shape.two { right: 8%; top: 34%; width: 150px; height: 150px; border-radius: 50%; animation-delay: -6s; }
+    .depth-shape.three { left: 44%; bottom: 10%; width: 180px; height: 90px; border-radius: 999px; animation-delay: -10s; }
+    .glass, .panel, details, article, aside, header, footer, section > div, form, nav a, nav button, .interactive-card {
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      transform-style: preserve-3d;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease, filter .28s ease;
+    }
+    .glass:hover, .panel:hover, details:hover, article:hover, aside:hover, footer:hover, form:hover, section > div:hover {
+      transform: translateY(-6px) rotateX(.8deg) rotateY(-.8deg);
+      box-shadow: 0 28px 80px rgba(15,23,42,.18), 0 0 44px rgba(45,212,191,.18);
+      border-color: rgba(45,212,191,.35);
+    }
+    button, a, input, select, textarea { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease; }
+    button:hover, a:hover { transform: translateY(-2px); }
+    .counter-number { display: inline-block; min-width: 2ch; font-variant-numeric: tabular-nums; }
+    @keyframes drift3d { 0%,100% { transform: translate3d(0,0,0) rotateX(8deg) rotateY(-18deg); } 50% { transform: translate3d(22px,-34px,90px) rotateX(-10deg) rotateY(20deg); } }
+    @keyframes pageDepthShift { from { filter: hue-rotate(0deg); transform: scale(1); } to { filter: hue-rotate(12deg); transform: scale(1.03); } }
+
+
+    .cube-stage { perspective: 900px; min-height: 260px; display: flex; align-items: center; justify-content: center; }
+    .rotating-cube { position: relative; width: 140px; height: 140px; transform-style: preserve-3d; animation: rotateCube3d 9s linear infinite; }
+    .cube-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(45,212,191,.45); background: linear-gradient(135deg, rgba(45,212,191,.32), rgba(249,115,22,.22)); box-shadow: inset 0 0 28px rgba(255,255,255,.22), 0 18px 45px rgba(2,8,23,.22); border-radius: 1.2rem; font-size: 2.2rem; color: #ecfeff; backface-visibility: visible; }
+    .cube-face.front { transform: translateZ(70px); }
+    .cube-face.back { transform: rotateY(180deg) translateZ(70px); }
+    .cube-face.right { transform: rotateY(90deg) translateZ(70px); }
+    .cube-face.left { transform: rotateY(-90deg) translateZ(70px); }
+    .cube-face.top { transform: rotateX(90deg) translateZ(70px); }
+    .cube-face.bottom { transform: rotateX(-90deg) translateZ(70px); }
+    @keyframes rotateCube3d { from { transform: rotateX(-18deg) rotateY(0deg) rotateZ(0deg); } to { transform: rotateX(342deg) rotateY(360deg) rotateZ(360deg); } }
+
+
+
+    /* Neumorphism + scroll-triggered 3D reveal effects */
+    :root {
+      --neo-light: rgba(255,255,255,.86);
+      --neo-dark: rgba(15,23,42,.16);
+      --neo-highlight: rgba(255,255,255,.72);
+      --neo-shadow: rgba(15,23,42,.20);
+    }
+    html.dark {
+      --neo-light: rgba(255,255,255,.08);
+      --neo-dark: rgba(0,0,0,.42);
+      --neo-highlight: rgba(255,255,255,.12);
+      --neo-shadow: rgba(0,0,0,.45);
+    }
+    .neumorph {
+      box-shadow:
+        12px 12px 30px var(--neo-shadow),
+        -12px -12px 30px var(--neo-highlight),
+        inset 1px 1px 0 rgba(255,255,255,.18);
+    }
+    .neumorph-soft {
+      border: 1px solid rgba(255,255,255,.24);
+      box-shadow:
+        8px 8px 22px var(--neo-shadow),
+        -8px -8px 22px var(--neo-highlight),
+        inset 0 0 0 1px rgba(255,255,255,.10);
+    }
+    .neumorph-inset, input:focus, select:focus, textarea:focus {
+      box-shadow:
+        inset 7px 7px 16px rgba(15,23,42,.14),
+        inset -7px -7px 16px rgba(255,255,255,.66),
+        0 0 0 3px rgba(45,212,191,.16);
+    }
+    html.dark .neumorph-inset, html.dark input:focus, html.dark select:focus, html.dark textarea:focus {
+      box-shadow:
+        inset 7px 7px 18px rgba(0,0,0,.48),
+        inset -7px -7px 18px rgba(255,255,255,.06),
+        0 0 0 3px rgba(45,212,191,.18);
+    }
+    button.neumorph-soft:hover, a.neumorph-soft:hover {
+      box-shadow:
+        14px 14px 30px var(--neo-shadow),
+        -14px -14px 30px var(--neo-highlight),
+        0 0 34px rgba(45,212,191,.20);
+    }
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1000px) translate3d(0, 46px, -90px) rotateX(12deg) rotateY(-8deg) scale(.96);
+      transform-origin: center top;
+      filter: blur(8px) saturate(.8);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .8s ease;
+      will-change: opacity, transform, filter;
+    }
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+      filter: blur(0) saturate(1);
+    }
+    .reveal-3d.reveal-left { transform: perspective(1000px) translate3d(-56px, 36px, -90px) rotateX(10deg) rotateY(14deg) scale(.96); }
+    .reveal-3d.reveal-right { transform: perspective(1000px) translate3d(56px, 36px, -90px) rotateX(10deg) rotateY(-14deg) scale(.96); }
+    .reveal-3d.is-visible.reveal-left, .reveal-3d.is-visible.reveal-right { transform: perspective(1000px) translate3d(0,0,0) rotateX(0) rotateY(0) scale(1); }
+
+
+    /* Morphing blob effects */
+    .morph-blob {
+      position: absolute;
+      width: clamp(170px, 18vw, 310px);
+      height: clamp(170px, 18vw, 310px);
+      border-radius: 42% 58% 62% 38% / 42% 38% 62% 58%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.42), transparent 34%),
+        linear-gradient(135deg, rgba(45,212,191,.28), rgba(249,115,22,.24));
+      filter: blur(.2px) saturate(130%);
+      box-shadow: 24px 24px 80px rgba(15,23,42,.16), -18px -18px 70px rgba(255,255,255,.18);
+      transform-style: preserve-3d;
+      animation: morphBlob 13s ease-in-out infinite, blobFloat3d 16s ease-in-out infinite;
+      opacity: .72;
+    }
+    .morph-blob.blob-one { left: 6%; bottom: 13%; animation-delay: -2s; }
+    .morph-blob.blob-two { right: 6%; top: 12%; width: clamp(130px, 15vw, 240px); height: clamp(130px, 15vw, 240px); animation-delay: -7s; }
+    .morph-blob.blob-three { left: 48%; top: 50%; width: clamp(110px, 12vw, 190px); height: clamp(110px, 12vw, 190px); animation-delay: -10s; opacity: .46; }
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 42% 58% 62% 38% / 42% 38% 62% 58%; }
+      25% { border-radius: 58% 42% 46% 54% / 36% 62% 38% 64%; }
+      50% { border-radius: 38% 62% 58% 42% / 60% 34% 66% 40%; }
+      75% { border-radius: 62% 38% 42% 58% / 44% 56% 44% 56%; }
+    }
+    @keyframes blobFloat3d {
+      0%, 100% { transform: translate3d(0,0,-60px) rotateX(8deg) rotateY(-16deg) scale(1); }
+      50% { transform: translate3d(26px,-32px,90px) rotateX(-12deg) rotateY(18deg) scale(1.08); }
+    }
+
+
+    /* Mobile responsiveness and spacing cleanup */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img, video, canvas, svg { max-width: 100%; height: auto; }
+
+    @media (max-width: 1024px) {
+      .glass:hover, .panel:hover, details:hover, article:hover, aside:hover, footer:hover, form:hover, section > div:hover {
+        transform: translateY(-3px);
+      }
+      .cube-stage { min-height: 220px; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --glass-radius: 1.25rem; }
+      body::before { animation-duration: 26s; opacity: .72; }
+      .depth-shape { opacity: .45; transform: none; }
+      .depth-shape.one { width: 76px; height: 76px; left: -18px; top: 140px; }
+      .depth-shape.two { width: 96px; height: 96px; right: -26px; top: 310px; }
+      .depth-shape.three { width: 120px; height: 58px; left: 32%; bottom: 7%; }
+      .morph-blob { opacity: .42; filter: blur(1px) saturate(115%); }
+      .morph-blob.blob-one { left: -40px; bottom: 9%; }
+      .morph-blob.blob-two { right: -36px; top: 10%; }
+      .morph-blob.blob-three { display: none; }
+      .cube-stage { min-height: 190px; }
+      .rotating-cube { width: 96px; height: 96px; }
+      .cube-face { border-radius: .9rem; font-size: 1.45rem; }
+      .cube-face.front { transform: translateZ(48px); }
+      .cube-face.back { transform: rotateY(180deg) translateZ(48px); }
+      .cube-face.right { transform: rotateY(90deg) translateZ(48px); }
+      .cube-face.left { transform: rotateY(-90deg) translateZ(48px); }
+      .cube-face.top { transform: rotateX(90deg) translateZ(48px); }
+      .cube-face.bottom { transform: rotateX(-90deg) translateZ(48px); }
+      .reveal-3d, .reveal-3d.reveal-left, .reveal-3d.reveal-right {
+        transform: perspective(900px) translate3d(0, 28px, -36px) rotateX(6deg) scale(.98);
+        filter: blur(4px) saturate(.9);
+      }
+      .neumorph {
+        box-shadow: 8px 8px 20px var(--neo-shadow), -8px -8px 20px var(--neo-highlight), inset 1px 1px 0 rgba(255,255,255,.14);
+      }
+    }
+
+    @media (max-width: 640px) {
+      main { padding-left: .75rem !important; padding-right: .75rem !important; padding-top: .75rem !important; }
+      header.glass { position: relative !important; top: auto !important; border-radius: 1.35rem !important; padding: 1rem !important; }
+      header h1 { font-size: 1.35rem !important; line-height: 1.15 !important; }
+      header p { font-size: .78rem !important; }
+      nav { width: 100%; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem !important; }
+      nav a, nav button, nav span { width: 100%; justify-content: center; text-align: center; padding: .7rem .8rem !important; }
+      .glass, .panel { border-radius: 1.35rem !important; }
+      section { scroll-margin-top: 1rem; }
+      #catalog { margin-top: 1.25rem !important; }
+      #cart-panel { position: static !important; }
+      .reveal-3d.is-visible, .reveal-3d.is-visible.reveal-left, .reveal-3d.is-visible.reveal-right { transform: none !important; }
+      .glass:hover, .panel:hover, details:hover, article:hover, aside:hover, footer:hover, form:hover, section > div:hover,
+      button:hover, a:hover { transform: none; }
+      .card-glow:hover::before { opacity: .45; }
+      .fixed.bottom-24.right-5, .fixed.bottom-6.right-5 { right: .75rem !important; }
+      .fixed.bottom-24.right-5 { bottom: 5rem !important; }
+      .fixed.bottom-6.right-5 { bottom: 1rem !important; }
+    }
+
+    @media (max-width: 380px) {
+      nav { grid-template-columns: 1fr; }
+      .cube-stage { min-height: 160px; }
+      .rotating-cube { width: 78px; height: 78px; }
+      .cube-face { font-size: 1.2rem; }
+      .cube-face.front { transform: translateZ(39px); }
+      .cube-face.back { transform: rotateY(180deg) translateZ(39px); }
+      .cube-face.right { transform: rotateY(90deg) translateZ(39px); }
+      .cube-face.left { transform: rotateY(-90deg) translateZ(39px); }
+      .cube-face.top { transform: rotateX(90deg) translateZ(39px); }
+      .cube-face.bottom { transform: rotateX(-90deg) translateZ(39px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal-3d { opacity: 1 !important; transform: none !important; filter: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useRef, useState } = React;
+    const EXCHANGE_RATE = 3700;
+    const COUPONS = { MASAKA10: .10, STUDENT15: .15, BOOKLOVER: .08, UGANDA20: .20, MASAKA15: .15 };
+    const deliveryRates = { Masaka: 0, Kampala: 4.5, Entebbe: 5.5, Mbarara: 6.5, 'Other District': 8 };
+
+    const books = [
+      { id: 1, title: 'The Midnight Library', author: 'Matt Haig', price: 16.99, category: 'Fiction', rating: 4.7, reviews: 1280, stock: 24, badge: 'Bestseller', isbn: '9780525559474', description: 'A reflective novel about choices, regrets, and the many lives one person might have lived.' },
+      { id: 2, title: 'Atomic Habits', author: 'James Clear', price: 19.99, category: 'Self Growth', rating: 4.9, reviews: 5120, stock: 18, badge: 'Top Rated', isbn: '9780735211292', description: 'A practical system for building better habits and breaking unhelpful routines.' },
+      { id: 3, title: 'Dune', author: 'Frank Herbert', price: 14.99, category: 'Sci-Fi', rating: 4.8, reviews: 4310, stock: 12, badge: 'Classic', isbn: '9780441013593', description: 'A science-fiction epic of politics, ecology, power, and destiny on a desert planet.' },
+      { id: 4, title: 'The Psychology of Money', author: 'Morgan Housel', price: 13.49, category: 'Finance', rating: 4.8, reviews: 3720, stock: 30, badge: 'Finance Pick', isbn: '9780857197689', description: 'Timeless lessons on wealth, behavior, greed, risk, and long-term decision-making.' },
+      { id: 5, title: 'Becoming', author: 'Michelle Obama', price: 18.99, category: 'Biography', rating: 4.8, reviews: 6200, stock: 15, badge: 'Memoir', isbn: '9781524763138', description: 'A personal memoir about identity, family, public service, and resilience.' },
+      { id: 6, title: 'Project Hail Mary', author: 'Andy Weir', price: 17.49, category: 'Sci-Fi', rating: 4.9, reviews: 2890, stock: 10, badge: 'Staff Pick', isbn: '9780593135204', description: 'A witty, science-driven space adventure about survival and unexpected partnership.' },
+      { id: 7, title: 'Things Fall Apart', author: 'Chinua Achebe', price: 11.99, category: 'African Literature', rating: 4.7, reviews: 2440, stock: 22, badge: 'African Classic', isbn: '9780385474542', description: 'A landmark African novel exploring tradition, change, masculinity, and colonial disruption.' },
+      { id: 8, title: 'Born a Crime', author: 'Trevor Noah', price: 15.99, category: 'Biography', rating: 4.8, reviews: 4180, stock: 21, badge: 'Popular', isbn: '9780399588174', description: 'A sharp and moving memoir about growing up in South Africa during apartheid.' },
+      { id: 9, title: 'Deep Work', author: 'Cal Newport', price: 16.49, category: 'Productivity', rating: 4.7, reviews: 3020, stock: 16, badge: 'Productivity', isbn: '9781455586691', description: 'A guide to focused work, attention management, and producing high-value results.' },
+      { id: 10, title: 'Educated', author: 'Tara Westover', price: 14.99, category: 'Memoir', rating: 4.7, reviews: 3900, stock: 11, badge: 'Award Winner', isbn: '9780399590504', description: 'A memoir about education, family conflict, and self-reinvention.' },
+      { id: 11, title: 'Rich Dad Poor Dad', author: 'Robert Kiyosaki', price: 12.99, category: 'Finance', rating: 4.6, reviews: 4500, stock: 26, badge: 'Money Basics', isbn: '9781612680194', description: 'A beginner-friendly finance book about assets, liabilities, and money mindset.' },
+      { id: 12, title: 'The Alchemist', author: 'Paulo Coelho', price: 10.99, category: 'Fiction', rating: 4.7, reviews: 5100, stock: 28, badge: 'Classic', isbn: '9780061122415', description: 'A simple, symbolic story about dreams, courage, and personal destiny.' },
+      { id: 13, title: 'Clean Code', author: 'Robert C. Martin', price: 31.99, category: 'Technology', rating: 4.8, reviews: 2010, stock: 8, badge: 'Developer Pick', isbn: '9780132350884', description: 'A software engineering classic about writing readable, maintainable code.' },
+      { id: 14, title: 'Start With Why', author: 'Simon Sinek', price: 15.49, category: 'Business', rating: 4.6, reviews: 2710, stock: 19, badge: 'Business', isbn: '9781591846444', description: 'A leadership book about purpose, communication, and organizational influence.' },
+      { id: 15, title: 'Sapiens', author: 'Yuval Noah Harari', price: 18.49, category: 'History', rating: 4.7, reviews: 4870, stock: 14, badge: 'History', isbn: '9780062316097', description: 'A sweeping history of humankind from early humans to modern society.' },
+      { id: 16, title: 'Purple Hibiscus', author: 'Chimamanda Ngozi Adichie', price: 13.99, category: 'African Literature', rating: 4.6, reviews: 1530, stock: 17, badge: 'African Lit', isbn: '9781616202415', description: 'A coming-of-age novel about family, faith, silence, and freedom.' },
+      { id: 17, title: 'Mathematics for Primary Schools', author: 'MK Publishers', price: 7.99, category: 'School Books', rating: 4.5, reviews: 420, stock: 34, badge: 'School Pick', isbn: '9780198374626', description: 'A clear study resource for foundational mathematics practice.' },
+      { id: 18, title: 'English Grammar in Use', author: 'Raymond Murphy', price: 21.99, category: 'School Books', rating: 4.8, reviews: 3190, stock: 13, badge: 'Learning', isbn: '9781108457651', description: 'A trusted grammar guide for English learners and self-study.' },
+      { id: 19, title: 'The Purpose Driven Life', author: 'Rick Warren', price: 12.49, category: 'Religion', rating: 4.7, reviews: 3600, stock: 20, badge: 'Faith', isbn: '9780310337508', description: 'A faith-based guide to purpose, spiritual growth, and daily reflection.' },
+      { id: 20, title: 'The Very Hungry Caterpillar', author: 'Eric Carle', price: 8.99, category: 'Children', rating: 4.9, reviews: 5800, stock: 27, badge: 'Children', isbn: '9780399226908', description: 'A colorful children’s classic about counting, food, growth, and transformation.' },
+      { id: 21, title: 'Good to Great', author: 'Jim Collins', price: 17.99, category: 'Business', rating: 4.7, reviews: 2780, stock: 9, badge: 'Leadership', isbn: '9780066620992', description: 'Research-backed business lessons about building durable high-performing companies.' },
+      { id: 22, title: 'The Lean Startup', author: 'Eric Ries', price: 18.99, category: 'Business', rating: 4.6, reviews: 2510, stock: 7, badge: 'Startup', isbn: '9780307887894', description: 'A startup method for testing ideas, learning quickly, and reducing waste.' },
+      { id: 23, title: 'Half of a Yellow Sun', author: 'Chimamanda Ngozi Adichie', price: 14.49, category: 'African Literature', rating: 4.7, reviews: 1980, stock: 15, badge: 'African Lit', isbn: '9781400095209', description: 'A powerful novel set around love, war, and identity in Nigeria.' },
+      { id: 24, title: 'Where the Wild Things Are', author: 'Maurice Sendak', price: 9.99, category: 'Children', rating: 4.8, reviews: 4200, stock: 0, badge: 'Sold Out', isbn: '9780064431781', description: 'A beloved picture book about imagination, feelings, and returning home.' }
+    ].map(book => ({ ...book, coverUrl: `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg` }));
+
+    const paymentMethods = [
+      { id: 'mtn_momo', label: 'MTN MoMo', icon: 'fa-solid fa-mobile-screen-button' },
+      { id: 'airtel_money', label: 'Airtel Money', icon: 'fa-solid fa-mobile-screen-button' },
+      { id: 'card', label: 'Visa / Mastercard', icon: 'fa-solid fa-credit-card' },
+      { id: 'paypal', label: 'PayPal', icon: 'fa-brands fa-paypal' },
+      { id: 'bitcoin', label: 'Bitcoin', icon: 'fa-brands fa-bitcoin' }
+    ];
+
+    function formatUGX(usd) { return `UGX ${(usd * EXCHANGE_RATE).toLocaleString('en-UG', { maximumFractionDigits: 0 })}`; }
+    function currency(usd) { return `$${usd.toFixed(2)}`; }
+    function primaryPrice(usd) { return formatUGX(usd); }
+    function secondaryPrice(usd) { return currency(usd); }
+
+    function App() {
+      const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('masaka_cart_webpage') || '[]'));
+      const [query, setQuery] = useState('');
+      const [category, setCategory] = useState('All');
+      const [sort, setSort] = useState('featured');
+      const [wishlist, setWishlist] = useState(() => JSON.parse(localStorage.getItem('masaka_wishlist_webpage') || '[]'));
+      const [modalOpen, setModalOpen] = useState(false);
+      const [method, setMethod] = useState('mtn_momo');
+      const [authOpen, setAuthOpen] = useState(false);
+      const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('masaka_user_webpage') || 'null'));
+      const [toast, setToast] = useState('');
+      const [selectedBook, setSelectedBook] = useState(null);
+      const [theme, setTheme] = useState(() => localStorage.getItem('masaka_theme') || 'dark');
+      const [district, setDistrict] = useState('Masaka');
+      const [coupon, setCoupon] = useState('');
+      const [appliedCoupon, setAppliedCoupon] = useState(null);
+      const [page, setPage] = useState(1);
+      const perPage = 8;
+
+      useEffect(() => {
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        localStorage.setItem('masaka_theme', theme);
+      }, [theme]);
+      useEffect(() => localStorage.setItem('masaka_cart_webpage', JSON.stringify(cart)), [cart]);
+      useEffect(() => localStorage.setItem('masaka_wishlist_webpage', JSON.stringify(wishlist)), [wishlist]);
+      useEffect(() => user ? localStorage.setItem('masaka_user_webpage', JSON.stringify(user)) : localStorage.removeItem('masaka_user_webpage'), [user]);
+      useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 2600); return () => clearTimeout(timer); }, [toast]);
+      useEffect(() => {
+        const revealItems = [...document.querySelectorAll('.glass, .panel, .card-glow, details, article, aside, footer')];
+        revealItems.forEach((el, index) => {
+          el.classList.add('reveal-3d', index % 2 ? 'reveal-left' : 'reveal-right');
+          if (el.matches('.glass, .panel, article, aside, footer, details')) el.classList.add('neumorph');
+        });
+        const pressableItems = document.querySelectorAll('button, nav a, input, select, textarea, .cube-stage');
+        pressableItems.forEach(el => el.classList.add(el.matches('input, select, textarea') ? 'neumorph-inset' : 'neumorph-soft'));
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+        revealItems.forEach(el => observer.observe(el));
+        return () => observer.disconnect();
+      }, [page, query, category, sort, modalOpen, authOpen, selectedBook]);
+      useEffect(() => setPage(1), [query, category, sort]);
+
+      const categories = ['All', ...new Set(books.map(b => b.category))];
+      const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const delivery = subtotal > 50 || subtotal === 0 ? 0 : deliveryRates[district];
+      const discount = appliedCoupon ? subtotal * COUPONS[appliedCoupon] : 0;
+      const total = Math.max(0, subtotal - discount + delivery);
+
+      const visibleBooks = useMemo(() => {
+        const q = query.toLowerCase().trim();
+        let list = books.filter(book =>
+          (category === 'All' || book.category === category) &&
+          (`${book.title} ${book.author} ${book.category} ${book.description}`.toLowerCase().includes(q))
+        );
+        if (sort === 'price-low') list.sort((a, b) => a.price - b.price);
+        if (sort === 'price-high') list.sort((a, b) => b.price - a.price);
+        if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+        if (sort === 'stock') list.sort((a, b) => b.stock - a.stock);
+        return list;
+      }, [query, category, sort]);
+
+      const pageCount = Math.max(1, Math.ceil(visibleBooks.length / perPage));
+      const pagedBooks = visibleBooks.slice((page - 1) * perPage, page * perPage);
+
+      const addToCart = book => {
+        if (book.stock <= 0) return setToast('This book is currently sold out');
+        setCart(prev => {
+          const found = prev.find(item => item.id === book.id);
+          if (found) return prev.map(item => item.id === book.id ? { ...item, quantity: Math.min(item.quantity + 1, book.stock) } : item);
+          return [...prev, { id: book.id, title: book.title, price: book.price, quantity: 1, coverUrl: book.coverUrl, stock: book.stock }];
+        });
+        setToast(`${book.title} added to cart`);
+      };
+      const changeQty = (id, delta) => setCart(prev => prev.map(item => item.id === id ? { ...item, quantity: Math.max(0, Math.min(item.quantity + delta, item.stock || 99)) } : item).filter(item => item.quantity > 0));
+      const removeItem = id => setCart(prev => prev.filter(item => item.id !== id));
+      const toggleWishlist = id => setWishlist(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+      const applyCoupon = () => {
+        const code = coupon.trim().toUpperCase();
+        if (!COUPONS[code]) return setToast('Invalid coupon. Try MASAKA10, STUDENT15, BOOKLOVER, or UGANDA20');
+        setAppliedCoupon(code); setCoupon(''); setToast(`${code} applied`);
+      };
+      const checkout = (paymentStatus = 'completed') => {
+        if (!cart.length) return setToast('Your cart is empty');
+        const receipt = `MSK-${Date.now().toString().slice(-6)}`;
+        const label = paymentMethods.find(p => p.id === method)?.label || method;
+        setToast(paymentStatus === 'notified' ? `Thank you for your payment. ${label} notification sent. Ref: ${receipt}` : `Order placed with ${label}. Receipt ID: ${receipt}`);
+        setCart([]);
+        setModalOpen(false);
+        setAppliedCoupon(null);
+      };
+
+      return (
+        <main className="relative min-h-screen overflow-hidden px-4 py-5 text-slate-950 dark:text-slate-100 sm:px-6 lg:px-8">
+          <div className="depth-field"><span className="depth-shape one"></span><span className="depth-shape two"></span><span className="depth-shape three"></span><span className="morph-blob blob-one"></span><span className="morph-blob blob-two"></span><span className="morph-blob blob-three"></span></div>
+          <div className="pointer-events-none fixed left-8 top-24 h-56 w-56 rounded-full bg-teal-400/20 blur-3xl animate-pulseSoft"></div>
+          <div className="pointer-events-none fixed bottom-10 right-10 h-72 w-72 rounded-full bg-orange-400/20 blur-3xl animate-float"></div>
+
+          <section className="mx-auto max-w-7xl">
+            <Header cartCount={cartCount} wishlistCount={wishlist.length} theme={theme} setTheme={setTheme} user={user} onAuth={() => setAuthOpen(true)} onLogout={() => setUser(null)} onCart={() => document.getElementById('cart-panel')?.scrollIntoView({ behavior: 'smooth' })} />
+            <Hero />
+            <StatsStrip />
+            <FeatureSections />
+
+            <section id="catalog" className="mt-10 grid gap-7 lg:grid-cols-[1fr_390px]">
+              <div>
+                <Toolbar query={query} setQuery={setQuery} category={category} setCategory={setCategory} categories={categories} sort={sort} setSort={setSort} count={visibleBooks.length} />
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                  {pagedBooks.map(book => <BookCard key={book.id} book={book} addToCart={addToCart} wishlist={wishlist} toggleWishlist={toggleWishlist} viewDetails={setSelectedBook} />)}
+                </div>
+                {!visibleBooks.length && <div className="glass mt-8 rounded-3xl p-10 text-center">No books match your search.</div>}
+                {visibleBooks.length > perPage && <Pagination page={page} pageCount={pageCount} setPage={setPage} />}
+              </div>
+              <CartPanel cart={cart} subtotal={subtotal} delivery={delivery} discount={discount} total={total} district={district} setDistrict={setDistrict} coupon={coupon} setCoupon={setCoupon} appliedCoupon={appliedCoupon} applyCoupon={applyCoupon} changeQty={changeQty} removeItem={removeItem} setModalOpen={setModalOpen} />
+            </section>
+
+            <Newsletter />
+            <Testimonials />
+            <FAQ />
+            <Footer />
+          </section>
+
+          {modalOpen && <CheckoutModal cart={cart} subtotal={subtotal} delivery={delivery} discount={discount} total={total} district={district} method={method} setMethod={setMethod} close={() => setModalOpen(false)} checkout={checkout} />}
+          {authOpen && <AuthModal close={() => setAuthOpen(false)} setUser={setUser} />}
+          {selectedBook && <BookDetailsModal book={selectedBook} close={() => setSelectedBook(null)} addToCart={addToCart} wished={wishlist.includes(selectedBook.id)} toggleWishlist={toggleWishlist} />}
+
+          {/* WhatsApp floating button */}
+          <a href="https://wa.me/256700000000?text=Hello%2C%20I%20would%20like%20to%20order%20a%20book" target="_blank" rel="noopener" aria-label="Order via WhatsApp" className="fixed bottom-24 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition hover:scale-110 hover:bg-green-600"><i className="fa-brands fa-whatsapp text-2xl"></i></a>
+          {/* Back to top button */}
+          <a href="#top" aria-label="Back to top" className="fixed bottom-6 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-teal-500 text-white shadow-lg transition hover:scale-110 hover:bg-teal-600"><i className="fa-solid fa-arrow-up text-xl"></i></a>
+          {toast && <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/20 bg-slate-950/90 px-5 py-3 text-sm font-bold text-white shadow-glow backdrop-blur-xl"><i className="fa-solid fa-bell mr-2 text-teal-300"></i>{toast}</div>}
+        </main>
+      );
+    }
+
+    function Header({ cartCount, wishlistCount, theme, setTheme, user, onAuth, onLogout, onCart }) {
+      return <header className="glass sticky top-3 z-30 flex flex-col gap-4 rounded-[2rem] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <a href="#top" className="group block"><h1 className="text-2xl font-black tracking-tight sm:text-3xl"><i className="fa-solid fa-book-open mr-2 text-teal-500 dark:text-teal-300"></i>Masaka Online Bookstore</h1><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Masaka, Uganda • Free local delivery • UGX pricing • WhatsApp orders</p></a>
+        <nav className="flex flex-wrap items-center gap-2 text-sm font-bold">
+          <a href="#catalog" className="rounded-full bg-white/50 px-4 py-2 hover:bg-teal-300/20 dark:bg-white/10">Catalog</a>
+          <a href="#reviews" className="rounded-full bg-white/50 px-4 py-2 hover:bg-teal-300/20 dark:bg-white/10">Reviews</a>
+          {user ? <button onClick={onLogout} className="rounded-full bg-white/50 px-4 py-2 hover:bg-teal-300/20 dark:bg-white/10"><i className="fa-solid fa-user-check mr-2"></i>{user.name.split(' ')[0]}</button> : <button onClick={onAuth} className="rounded-full bg-white/50 px-4 py-2 hover:bg-teal-300/20 dark:bg-white/10"><i className="fa-solid fa-user-plus mr-2"></i>Login / Sign up</button>}
+          <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="rounded-full bg-white/50 px-4 py-2 hover:bg-orange-300/20 dark:bg-white/10" aria-label="Toggle dark mode"><i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'} mr-2`}></i>{theme === 'dark' ? 'Light' : 'Dark'}</button>
+          <button onClick={onCart} className="rounded-full border border-teal-300/40 bg-teal-400/20 px-4 py-2 transition hover:-translate-y-1 hover:shadow-glow"><i className="fa-solid fa-bag-shopping mr-2"></i>{cartCount}</button>
+          <span className="rounded-full bg-orange-400/20 px-4 py-2"><i className="fa-solid fa-heart mr-2"></i>{wishlistCount}</span>
+        </nav>
+      </header>;
+    }
+
+    function Hero() {
+      return <section id="top" className="mt-8 grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
+        <div className="glass rounded-[2.5rem] p-7 sm:p-10">
+          <span className="rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-xs font-black uppercase tracking-[.25em] text-teal-700 dark:text-teal-200">📚 Masaka, Uganda's Online Bookstore</span>
+          <h2 className="mt-5 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Your favourite books, delivered across Uganda.</h2>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700 dark:text-slate-300">Browse 24 curated titles — from African literature to school books — with UGX pricing, free Masaka delivery, and a smooth checkout. Order via the site or WhatsApp.</p>
+          <div className="mt-7 flex flex-wrap gap-3 text-sm font-bold">
+            <a href="#catalog" className="rounded-full bg-gradient-to-r from-teal-400 to-cyan-300 px-5 py-3 text-slate-950 shadow-glow transition hover:-translate-y-1">Browse books</a>
+            {['Free Masaka delivery', 'UGX prices', 'Payment notification', 'Wishlist saved'].map(item => <span key={item} className="rounded-full bg-white/60 px-4 py-3 dark:bg-white/10">{item}</span>)}
+          </div>
+        </div>
+        <div className="glass rounded-[2.5rem] p-7">
+          <p className="text-sm font-bold uppercase tracking-[.2em] text-orange-600 dark:text-orange-200">Today’s offer</p>
+          <div className="mt-5 rounded-[2rem] bg-gradient-to-br from-orange-400/30 to-teal-400/20 p-6 shadow-warmGlow">
+            <h3 className="text-3xl font-black">Use STUDENT15</h3>
+            <p className="mt-3 text-slate-700 dark:text-slate-200">Get 15% off selected study, business, and self-growth books.</p>
+            <div className="mt-6 text-5xl font-black text-teal-700 dark:text-teal-200">15%</div>
+          </div>
+          <RotatingCube />
+        </div>
+      </section>;
+    }
+
+
+    function RotatingCube() {
+      const faces = [
+        ['front', 'fa-book-open'],
+        ['back', 'fa-truck-fast'],
+        ['right', 'fa-mobile-screen-button'],
+        ['left', 'fa-heart'],
+        ['top', 'fa-star'],
+        ['bottom', 'fa-gift']
+      ];
+      return <div className="cube-stage neumorph mt-6 rounded-[2rem] bg-slate-950/20 p-6 shadow-glow" aria-label="Rotating 3D cube showing bookstore features">
+        <div className="rotating-cube">
+          {faces.map(([side, icon]) => <div key={side} className={`cube-face ${side}`}><i className={`fa-solid ${icon}`}></i></div>)}
+        </div>
+      </div>;
+    }
+
+    function AnimatedCounter({ value }) {
+      const [display, setDisplay] = useState(0);
+      useEffect(() => {
+        let start = 0;
+        const duration = 1200;
+        const startTime = performance.now();
+        const tick = now => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplay(Math.round(start + (value - start) * eased));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, [value]);
+      return <span className="counter-number">{display}</span>;
+    }
+
+    function StatsStrip() {
+      const stats = [[24, 'Books listed'], [11, 'Categories'], [5, 'Payment options'], [3700, 'UGX / USD rate']];
+      return <section className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{stats.map(([num, label]) => <div key={label} className="glass rounded-3xl p-5"><p className="text-3xl font-black text-teal-700 dark:text-teal-200"><AnimatedCounter value={num} /></p><p className="text-sm font-bold text-slate-600 dark:text-slate-300">{label}</p></div>)}</section>;
+    }
+
+    function FeatureSections() {
+      const items = [
+        ['fa-shield-halved', 'Trust & security', 'Visible checkout, receipt ID simulation, payment choice cards, and clear total breakdown.'],
+        ['fa-truck-fast', 'Delivery calculator', 'District-based delivery estimates with free delivery threshold support.'],
+        ['fa-tags', 'Coupons', 'Built-in coupon logic for MASAKA10, STUDENT15, and BOOKLOVER.'],
+        ['fa-universal-access', 'Accessibility', 'Readable labels, keyboard-friendly buttons, focus states, and reduced-motion support.']
+      ];
+      return <section className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{items.map(([icon, title, text]) => <article key={title} className="glass rounded-3xl p-5 transition hover:-translate-y-1 hover:shadow-glow"><i className={`fa-solid ${icon} text-2xl text-teal-600 dark:text-teal-300`}></i><h3 className="mt-4 text-lg font-black">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p></article>)}</section>;
+    }
+
+
+    function Toolbar({ query, setQuery, category, setCategory, categories, sort, setSort, count }) {
+      return <div className="glass rounded-[2rem] p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-black">Book catalog</h2><span className="rounded-full bg-teal-400/20 px-4 py-2 text-sm font-bold">{count} results</span></div>
+        <div className="grid gap-3 md:grid-cols-[1fr_190px_180px]">
+          <label className="relative block"><i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search title, author, category, description" className="w-full rounded-2xl border border-slate-300/50 bg-white/70 py-3 pl-11 pr-4 outline-none placeholder:text-slate-400 focus:border-teal-400 focus:shadow-glow dark:border-white/10 dark:bg-white/10 dark:text-white" /></label>
+          <select value={category} onChange={e => setCategory(e.target.value)} className="rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white">{categories.map(c => <option key={c}>{c}</option>)}</select>
+          <select value={sort} onChange={e => setSort(e.target.value)} className="rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"><option value="featured">Featured</option><option value="price-low">Price: Low</option><option value="price-high">Price: High</option><option value="rating">Top rated</option><option value="stock">Most stock</option></select>
+        </div>
+      </div>;
+    }
+
+    function BookCard({ book, addToCart, wishlist, toggleWishlist, viewDetails }) {
+      const wished = wishlist.includes(book.id);
+      const soldOut = book.stock <= 0;
+      return <article className="card-glow rounded-[1.7rem] p-[1px] transition duration-300 hover:-translate-y-2">
+        <div className="panel h-full rounded-[1.7rem] p-4 backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-[1.3rem] bg-white/10">
+            <img src={book.coverUrl} alt={`${book.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-500 hover:scale-105" onError={e => { e.currentTarget.src = 'https://placehold.co/420x620/0f172a/ffffff?text=Book+Cover'; }} />
+            <button aria-label="Toggle wishlist" onClick={() => toggleWishlist(book.id)} className={`absolute right-3 top-3 rounded-full px-3 py-2 backdrop-blur-xl transition hover:scale-110 ${wished ? 'bg-orange-500 text-white' : 'bg-black/50 text-white'}`}><i className="fa-solid fa-heart"></i></button>
+            <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-black ${soldOut ? 'bg-rose-500 text-white' : 'bg-teal-300/90 text-slate-950'}`}>{book.badge}</span>
+          </div>
+          <div className="mt-4">
+            <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-teal-400/15 px-3 py-1 text-xs font-bold text-teal-700 dark:text-teal-200">{book.category}</span><span className="text-sm font-bold text-amber-600 dark:text-amber-200"><i className="fa-solid fa-star mr-1"></i>{book.rating}</span></div>
+            <h3 className="line-clamp-2 mt-3 min-h-[3.5rem] text-lg font-black">{book.title}</h3><p className="text-sm text-slate-600 dark:text-slate-400">by {book.author}</p><p className="line-clamp-2 mt-2 text-xs leading-5 text-slate-600 dark:text-slate-400">{book.description}</p>
+            <div className="mt-4 flex items-end justify-between gap-3"><div><p className="text-2xl font-black text-teal-700 dark:text-teal-200">{formatUGX(book.price)}</p><p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{currency(book.price)}</p></div><p className={`text-xs font-bold ${soldOut ? 'text-rose-500' : 'text-slate-500 dark:text-slate-400'}`}>{soldOut ? 'Sold out' : `${book.stock} in stock`}</p></div>
+            <div className="mt-4 grid grid-cols-[1fr_auto] gap-2"><button disabled={soldOut} onClick={() => addToCart(book)} className="rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-3 font-black text-slate-950 transition hover:-translate-y-1 hover:shadow-glow active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"><i className="fa-solid fa-cart-plus mr-2"></i>Add</button><button onClick={() => viewDetails(book)} className="rounded-2xl bg-slate-900/10 px-4 py-3 font-black transition hover:bg-orange-400/20 dark:bg-white/10">View</button></div>
+          </div>
+        </div>
+      </article>;
+    }
+
+    function Pagination({ page, pageCount, setPage }) {
+      return <div className="mt-8 flex items-center justify-center gap-3"><button className="rounded-full bg-white/60 px-4 py-2 font-bold disabled:opacity-40 dark:bg-white/10" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span className="font-black">Page {page} of {pageCount}</span><button className="rounded-full bg-white/60 px-4 py-2 font-bold disabled:opacity-40 dark:bg-white/10" disabled={page === pageCount} onClick={() => setPage(page + 1)}>Next</button></div>;
+    }
+
+    function CartPanel({ cart, subtotal, delivery, discount, total, district, setDistrict, coupon, setCoupon, appliedCoupon, applyCoupon, changeQty, removeItem, setModalOpen }) {
+      return <aside id="cart-panel" className="glass top-28 h-max rounded-[2rem] p-5 lg:sticky">
+        <div className="flex items-center justify-between border-b border-slate-900/10 pb-4 dark:border-white/10"><h2 className="text-xl font-black"><i className="fa-solid fa-basket-shopping mr-2 text-teal-500 dark:text-teal-300"></i>Your Cart</h2><span className="rounded-full bg-white/50 px-3 py-1 text-xs font-bold dark:bg-white/10">{cart.length} titles</span></div>
+        <div className="mt-4 max-h-[360px] space-y-3 overflow-auto pr-1">{!cart.length && <div className="rounded-3xl bg-white/50 p-8 text-center text-slate-600 dark:bg-white/10 dark:text-slate-300">Your cart is empty.</div>}{cart.map(item => <div key={item.id} className="rounded-3xl border border-slate-900/10 bg-white/50 p-3 dark:border-white/10 dark:bg-white/10"><div className="flex gap-3"><img src={item.coverUrl} className="h-20 w-14 rounded-xl object-cover" alt="" /><div className="min-w-0 flex-1"><p className="line-clamp-2 font-black">{item.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{formatUGX(item.price)} • {currency(item.price)}</p><div className="mt-3 flex items-center gap-2"><button onClick={() => changeQty(item.id, -1)} className="h-8 w-8 rounded-full bg-slate-900/10 font-black hover:bg-orange-400/30 dark:bg-white/10">−</button><span className="w-8 text-center font-black">{item.quantity}</span><button onClick={() => changeQty(item.id, 1)} className="h-8 w-8 rounded-full bg-slate-900/10 font-black hover:bg-teal-400/30 dark:bg-white/10">+</button><button onClick={() => removeItem(item.id)} className="ml-auto h-8 w-8 rounded-full bg-rose-500/10 text-rose-500 hover:bg-rose-500/20"><i className="fa-solid fa-trash"></i></button></div></div></div></div>)}</div>
+        <div className="mt-5 rounded-3xl bg-white/50 p-4 dark:bg-slate-950/60"><label className="text-xs font-black uppercase tracking-widest text-slate-500">Delivery district</label><select value={district} onChange={e => setDistrict(e.target.value)} className="mt-2 w-full rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 font-bold outline-none dark:border-white/10 dark:bg-slate-900/80 dark:text-white">{Object.keys(deliveryRates).map(d => <option key={d}>{d}</option>)}</select><div className="mt-3 flex gap-2"><input value={coupon} onChange={e => setCoupon(e.target.value)} placeholder="Coupon code" className="min-w-0 flex-1 rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none dark:border-white/10 dark:bg-slate-900/80 dark:text-white" /><button onClick={applyCoupon} className="rounded-2xl bg-orange-400 px-4 py-3 font-black text-slate-950">Apply</button></div>{appliedCoupon && <p className="mt-2 text-xs font-bold text-teal-700 dark:text-teal-300">Applied: {appliedCoupon}</p>}</div>
+        <div className="mt-5 space-y-2 rounded-3xl bg-white/50 p-4 text-sm dark:bg-slate-950/60"><div className="flex justify-between"><span className="text-slate-600 dark:text-slate-400">Subtotal</span><strong>{currency(subtotal)}</strong></div><div className="flex justify-between"><span className="text-slate-600 dark:text-slate-400">Discount</span><strong>-{currency(discount)}</strong></div><div className="flex justify-between"><span className="text-slate-600 dark:text-slate-400">Delivery</span><strong>{delivery ? currency(delivery) : 'Free'}</strong></div><div className="border-t border-slate-900/10 pt-3 text-lg font-black dark:border-white/10"><div className="flex justify-between"><span>Total</span><span className="text-teal-700 dark:text-teal-200">{currency(total)}</span></div><p className="mt-1 text-right text-xs text-slate-500 dark:text-slate-400">{formatUGX(total)}</p></div></div>
+        <button onClick={() => setModalOpen(true)} className="mt-4 w-full rounded-2xl bg-gradient-to-r from-orange-400 to-amber-300 px-5 py-4 font-black text-slate-950 transition hover:-translate-y-1 hover:shadow-warmGlow"><i className="fa-solid fa-lock mr-2"></i>Secure Checkout</button>
+      </aside>;
+    }
+
+    function CheckoutModal({ cart, subtotal, delivery, discount, total, district, method, setMethod, close, checkout }) {
+      return <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xl"><div className="glass max-h-[92vh] w-full max-w-4xl overflow-auto rounded-[2rem] p-5 sm:p-7"><div className="flex items-center justify-between gap-4"><h2 className="text-2xl font-black"><i className="fa-solid fa-credit-card mr-2 text-teal-500 dark:text-teal-300"></i>Complete checkout</h2><button onClick={close} className="h-11 w-11 rounded-full bg-white/40 text-2xl hover:bg-orange-400/30 dark:bg-white/10">×</button></div>
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_.9fr]"><div className="rounded-3xl bg-white/50 p-4 dark:bg-white/10"><h3 className="font-black">Order summary</h3>{cart.map(item => <div key={item.id} className="flex justify-between gap-3 py-2 text-sm"><span>{item.title} × {item.quantity}</span><strong>{currency(item.price * item.quantity)}</strong></div>)}<div className="mt-2 border-t border-slate-900/10 pt-3 text-sm text-slate-600 dark:border-white/10 dark:text-slate-300">{district} delivery • Discount {currency(discount)}</div><div className="mt-2 text-xl font-black text-teal-700 dark:text-teal-200">Total: {currency(total)} <span className="text-sm text-slate-600 dark:text-slate-300">({formatUGX(total)})</span></div></div><DeliveryForm /></div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{paymentMethods.map(p => <button key={p.id} onClick={() => setMethod(p.id)} className={`rounded-2xl border px-4 py-3 text-left font-bold transition hover:-translate-y-1 ${method === p.id ? 'border-teal-300 bg-teal-300/20 shadow-glow' : 'border-slate-900/10 bg-white/40 hover:border-teal-300 dark:border-white/10 dark:bg-white/10'}`}><i className={`${p.icon} mr-2 text-teal-600 dark:text-teal-200`}></i>{p.label}</button>)}</div><PaymentFields method={method} total={total} checkout={checkout} /><button onClick={() => checkout(method === 'mtn_momo' || method === 'airtel_money' ? 'notified' : 'completed')} className="mt-5 w-full rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-300 px-5 py-4 font-black text-slate-950 transition hover:-translate-y-1 hover:shadow-glow"><i className="fa-solid fa-circle-check mr-2"></i>{method === 'mtn_momo' || method === 'airtel_money' ? 'Send Payment Notification' : 'Place Order'}</button></div></div>;
+    }
+
+    function DeliveryForm() {
+      const input = 'mt-2 w-full rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white';
+      return <form className="rounded-3xl bg-white/50 p-4 dark:bg-white/10" onSubmit={e => e.preventDefault()}><h3 className="font-black">Delivery details</h3><div className="grid gap-3 sm:grid-cols-2"><input className={input} placeholder="Full name" required /><input className={input} placeholder="Phone number" required /><input className={`${input} sm:col-span-2`} placeholder="Delivery address / landmark" required /><textarea className={`${input} sm:col-span-2`} placeholder="Order notes, preferred delivery time"></textarea></div></form>;
+    }
+
+    function PaymentFields({ method, total, checkout }) {
+      const common = 'mt-3 w-full rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white';
+      const isMoMo = method === 'mtn_momo' || method === 'airtel_money';
+      if (isMoMo) return <MobileMoneyFields provider={method === 'mtn_momo' ? 'MTN Mobile Money' : 'Airtel Money'} total={total} />;
+      if (method === 'paypal') return <div className="mt-5 rounded-3xl bg-white/50 p-4 dark:bg-white/10"><input className={common} placeholder="PayPal email" type="email" /><p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">Connect PayPal Checkout SDK on the backend before accepting live payments.</p></div>;
+      if (method === 'card') return <div className="mt-5 rounded-3xl bg-white/50 p-4 dark:bg-white/10"><input className={common} placeholder="Visa / Mastercard number" /><div className="grid gap-3 sm:grid-cols-2"><input className={common} placeholder="MM/YY" /><input className={common} placeholder="CVV" /></div><p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">Use a PCI-compliant processor such as Stripe, Flutterwave, or Pesapal for real card charging.</p></div>;
+      if (method === 'bitcoin') return <div className="mt-5 rounded-3xl bg-white/50 p-4 dark:bg-white/10"><input className={common} placeholder="Bitcoin wallet / invoice address" /><p className="mt-3 text-sm font-bold text-amber-600 dark:text-amber-200">BTC invoice placeholder: generate a live invoice from your crypto payment provider before production.</p></div>;
+      return null;
+    }
+
+    function MobileMoneyFields({ provider, total }) {
+      const [phone, setPhone] = useState('');
+      const [status, setStatus] = useState('idle');
+      const common = 'mt-3 w-full rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white';
+      const sendNotification = () => {
+        if (!phone.trim()) return setStatus('missing');
+        setStatus('sent');
+      };
+      return <div className="mt-5 rounded-3xl bg-white/50 p-4 dark:bg-white/10">
+        <h3 className="font-black">{provider} payment notification</h3>
+        <input value={phone} onChange={e => setPhone(e.target.value)} className={common} placeholder="Customer phone: +256 7XX XXX XXX" />
+        <button type="button" onClick={sendNotification} className="mt-3 rounded-2xl bg-gradient-to-r from-orange-400 to-amber-300 px-5 py-3 font-black text-slate-950">Send payment notification</button>
+        {status === 'missing' && <p className="mt-3 text-sm font-bold text-rose-500">Enter a mobile money phone number first.</p>}
+        {status === 'sent' && <div className="mt-4 rounded-2xl border border-teal-300/30 bg-teal-400/15 p-4"><p className="font-black text-teal-700 dark:text-teal-200"><i className="fa-solid fa-message mr-2"></i>Notification sent to {phone}</p><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Thank you for your payment. Amount received: {formatUGX(total)}. Connect an SMS or mobile-money provider API on a secure backend to send this notification in production.</p></div>}
+      </div>;
+    }
+
+
+    function AuthModal({ close, setUser }) {
+      const [mode, setMode] = useState('login');
+      const [name, setName] = useState('');
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const submit = e => {
+        e.preventDefault();
+        const cleanName = name.trim() || email.split('@')[0] || 'Reader';
+        setUser({ name: cleanName, email });
+        close();
+      };
+      const input = 'mt-3 w-full rounded-2xl border border-slate-300/50 bg-white/80 px-4 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white';
+      return <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xl"><form onSubmit={submit} className="glass w-full max-w-md rounded-[2rem] p-6"><div className="flex items-center justify-between"><h2 className="text-2xl font-black">{mode === 'login' ? 'Login' : 'Create account'}</h2><button type="button" onClick={close} className="h-11 w-11 rounded-full bg-white/40 text-2xl hover:bg-orange-400/30 dark:bg-white/10">×</button></div>{mode === 'signup' && <input value={name} onChange={e => setName(e.target.value)} className={input} placeholder="Full name" required />}<input value={email} onChange={e => setEmail(e.target.value)} className={input} placeholder="Email address" type="email" required /><input value={password} onChange={e => setPassword(e.target.value)} className={input} placeholder="Password" type="password" required /><button className="mt-5 w-full rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-300 px-5 py-4 font-black text-slate-950">{mode === 'login' ? 'Login' : 'Sign up'}</button><button type="button" onClick={() => setMode(mode === 'login' ? 'signup' : 'login')} className="mt-3 w-full rounded-2xl bg-white/50 px-5 py-3 font-black dark:bg-white/10">{mode === 'login' ? 'Need an account? Sign up' : 'Already have an account? Login'}</button><p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">Frontend account demo stored locally. Use a secure backend before production.</p></form></div>;
+    }
+
+    function BookDetailsModal({ book, close, addToCart, wished, toggleWishlist }) {
+      return <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xl"><div className="glass grid max-h-[92vh] w-full max-w-4xl gap-6 overflow-auto rounded-[2rem] p-5 sm:p-7 md:grid-cols-[280px_1fr]"><img src={book.coverUrl} className="w-full rounded-[1.5rem] object-cover shadow-soft" alt={`${book.title} cover`} onError={e => { e.currentTarget.src = 'https://placehold.co/420x620/0f172a/ffffff?text=Book+Cover'; }} /><div><div className="flex justify-between gap-4"><span className="rounded-full bg-teal-400/20 px-4 py-2 text-xs font-black text-teal-700 dark:text-teal-200">{book.category}</span><button onClick={close} className="h-11 w-11 rounded-full bg-white/40 text-2xl hover:bg-orange-400/30 dark:bg-white/10">×</button></div><h2 className="mt-4 text-3xl font-black">{book.title}</h2><p className="mt-1 text-slate-600 dark:text-slate-300">by {book.author}</p><p className="mt-4 leading-8 text-slate-700 dark:text-slate-300">{book.description}</p><div className="mt-5 grid gap-3 sm:grid-cols-3"><Info label="Rating" value={`${book.rating}/5`} /><Info label="Reviews" value={book.reviews.toLocaleString()} /><Info label="ISBN" value={book.isbn} /></div><div className="mt-6 flex flex-wrap items-end justify-between gap-4"><div><p className="text-4xl font-black text-teal-700 dark:text-teal-200">{formatUGX(book.price)}</p><p className="font-bold text-slate-600 dark:text-slate-400">{currency(book.price)}</p></div><div className="flex gap-2"><button onClick={() => toggleWishlist(book.id)} className={`rounded-2xl px-5 py-3 font-black ${wished ? 'bg-orange-500 text-white' : 'bg-white/50 dark:bg-white/10'}`}><i className="fa-solid fa-heart mr-2"></i>Wishlist</button><button onClick={() => addToCart(book)} disabled={book.stock <= 0} className="rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-300 px-5 py-3 font-black text-slate-950 disabled:opacity-40"><i className="fa-solid fa-cart-plus mr-2"></i>Add to cart</button></div></div></div></div></div>;
+    }
+    function Info({ label, value }) { return <div className="rounded-3xl bg-white/50 p-4 dark:bg-white/10"><p className="text-xs font-black uppercase tracking-widest text-slate-500">{label}</p><p className="mt-1 font-black">{value}</p></div>; }
+
+    function Newsletter() {
+      const [email, setEmail] = React.useState('');
+      const [sent, setSent] = React.useState(false);
+      const submit = (e) => { e.preventDefault(); if(email) { setSent(true); setEmail(''); } };
+      return <section className="mt-12 glass rounded-[2rem] p-8 text-center">
+        <p className="text-xs font-black uppercase tracking-widest text-teal-600 dark:text-teal-300">Stay updated</p>
+        <h2 className="mt-3 text-3xl font-black">Get new arrivals &amp; offers by email</h2>
+        <p className="mt-3 text-slate-600 dark:text-slate-300">Join Masaka readers. No spam — just books and deals.</p>
+        {sent ? <p className="mt-6 rounded-2xl bg-teal-400/20 px-6 py-4 font-black text-teal-700 dark:text-teal-200">🎉 You're subscribed! Watch your inbox.</p> :
+          <form onSubmit={submit} className="mt-6 flex flex-wrap justify-center gap-3">
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="Your email address" className="w-full max-w-sm rounded-2xl border border-slate-300/50 bg-white/80 px-5 py-3 outline-none focus:border-teal-400 dark:border-white/10 dark:bg-slate-900/80 dark:text-white" />
+            <button type="submit" className="rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-300 px-6 py-3 font-black text-slate-950 transition hover:-translate-y-1 hover:shadow-glow">Subscribe</button>
+          </form>}
+      </section>;
+    }
+
+    function Testimonials() {
+      const testimonials = [['A clean bookstore experience with clear UGX prices and fast checkout.', 'Sarah N.', 'Masaka'], ['The search and category filters make school-book shopping much easier.', 'David K.', 'Kampala'], ['Professional layout, easy cart, and helpful delivery estimates.', 'Faith M.', 'Mbarara']];
+      return <section id="reviews" className="mt-12"><h2 className="text-3xl font-black">Customer reviews</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{testimonials.map(([text, name, place]) => <article key={name} className="glass rounded-3xl p-6"><div className="text-amber-500">★★★★★</div><p className="mt-4 leading-7 text-slate-700 dark:text-slate-300">“{text}”</p><p className="mt-4 font-black">{name}</p><p className="text-sm text-slate-500">{place}</p></article>)}</div></section>;
+    }
+
+    function FAQ() {
+      const rows = [['Do you deliver outside Masaka?', 'Yes. The page includes delivery estimates for Kampala, Entebbe, Mbarara, and other districts.'], ['Are payments live?', 'The UI now supports MTN MoMo and Airtel Money payment notifications, Visa/Mastercard, PayPal, and Bitcoin. True live charging still requires provider APIs on a secure backend.'], ['Are carts saved?', 'Yes. Cart, wishlist, and theme preference are saved in localStorage on the browser.'], ['What coupons are available?', 'Use MASAKA10 (10%), STUDENT15 (15%), BOOKLOVER (8%), or UGANDA20 (20% for all Ugandan customers) at checkout.']];
+      return <section className="mt-12 grid gap-4 lg:grid-cols-3">{rows.map(([q, a]) => <details key={q} className="glass rounded-3xl p-5"><summary className="cursor-pointer font-black">{q}</summary><p className="mt-3 leading-7 text-slate-700 dark:text-slate-300">{a}</p></details>)}</section>;
+    }
+
+    function Footer() {
+      return <footer className="glass mb-4 mt-12 rounded-[2rem] p-6"><div className="grid gap-6 md:grid-cols-4"><div><h3 className="text-xl font-black"><i className="fa-solid fa-book-open mr-2 text-teal-500"></i>Masaka Online Bookstore</h3><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Modern responsive webpage for local and international book shopping.</p></div><div><h4 className="font-black">Contact</h4><p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Masaka, Uganda<br/>WhatsApp: <a href="https://wa.me/256700000000" className="text-teal-600 dark:text-teal-300">+256 700 000 000</a><br/>Email: orders@masakabooks.example</p><div className="mt-3 flex gap-3"><a href="#" aria-label="Facebook" className="rounded-full bg-teal-400/20 px-3 py-2 text-teal-700 dark:text-teal-300 hover:bg-teal-400/40"><i className="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="Instagram" className="rounded-full bg-teal-400/20 px-3 py-2 text-teal-700 dark:text-teal-300 hover:bg-teal-400/40"><i className="fa-brands fa-instagram"></i></a><a href="https://wa.me/256700000000" aria-label="WhatsApp" className="rounded-full bg-teal-400/20 px-3 py-2 text-teal-700 dark:text-teal-300 hover:bg-teal-400/40"><i className="fa-brands fa-whatsapp"></i></a></div></div><div><h4 className="font-black">Policies</h4><p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Returns within 7 days<br/>Delivery confirmation before dispatch<br/>Secure checkout UI</p></div><div><h4 className="font-black">Library features</h4><p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Search, wishlist, coupons, delivery calculator, login/signup, 3D glassmorphism, mobile-money payment notification flow, testimonials, FAQ, dark mode.</p></div></div><p className="mt-6 border-t border-slate-900/10 pt-4 text-xs text-slate-500 dark:border-white/10">© 2026 Masaka Online Bookstore. Demo webpage; replace placeholder contact and connect real payment APIs before production.</p></footer>;
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
